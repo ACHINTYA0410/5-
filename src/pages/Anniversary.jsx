@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+// Framer Motion exposes lowercase JSX factories such as motion.div.
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
-import { useLocation } from "react-router-dom";
 import {
   Heart,
   Music,
@@ -13,8 +14,6 @@ import {
   Wand2
 } from "lucide-react";
 import { defaultConfig } from "../data/defaultConfig";
-import { loadConfig } from "../lib/storage";
-import { decodeConfig } from "../lib/share";
 import useTypewriter from "../hooks/useTypewriter";
 import useAudio from "../hooks/useAudio";
 
@@ -41,21 +40,15 @@ function useTimeTogether(startDate) {
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
   const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
 
-  return { days, hours, minutes };
+  return { days, hours, minutes, seconds };
 }
 
 export default function Anniversary() {
-  const location = useLocation();
-  const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
-  const sharedConfig = useMemo(() => decodeConfig(searchParams.get("data")), [searchParams]);
-  const config = sharedConfig ?? loadConfig() ?? defaultConfig;
+  const config = defaultConfig;
   const [started, setStarted] = useState(false);
-  const [letterMode, setLetterMode] = useState(config.letterMode);
-  const [secretOpen, setSecretOpen] = useState(false);
-  const [voiceNote, setVoiceNote] = useState(false);
   const [surpriseUnlocked, setSurpriseUnlocked] = useState(false);
-  const [clickCount, setClickCount] = useState(0);
   const [activePromise, setActivePromise] = useState(null);
   const surpriseRef = useRef(null);
   const hasMusic = Boolean(config.music.source);
@@ -87,12 +80,12 @@ export default function Anniversary() {
   }, []);
 
   const typedLetter = useTypewriter(
-    letterMode === "short" ? config.shortLetter : config.longLetter,
+    config.longLetter,
     28,
     started
   );
 
-  const { days, hours, minutes } = useTimeTogether(config.anniversaryDate);
+  const { days, hours, minutes, seconds } = useTimeTogether(config.anniversaryDate);
   const { isPlaying, play, pause, volume, updateVolume } = useAudio(
     config.music.source,
     config.music.volume
@@ -119,11 +112,6 @@ export default function Anniversary() {
     observer.observe(surpriseRef.current);
     return () => observer.disconnect();
   }, [config.surprise.unlock]);
-
-  useEffect(() => {
-    if (config.surprise.unlock !== "click") return;
-    if (clickCount >= config.surprise.clickCount) setSurpriseUnlocked(true);
-  }, [clickCount, config.surprise]);
 
   const paletteClass = useMemo(() => {
     switch (config.theme.palette) {
@@ -190,7 +178,7 @@ export default function Anniversary() {
             animate="visible"
           >
             <p className="text-sm uppercase tracking-[0.4em] text-rose-500">
-              Timeless Love
+              vrindaloverboy presents
             </p>
             <h1 className="mt-4 font-display text-4xl sm:text-6xl">
               {config.creatorName} & {config.partnerName}
@@ -210,7 +198,13 @@ export default function Anniversary() {
             <div className="glass rounded-full px-6 py-3">
               <span className="font-semibold">{minutes}</span> minutes
             </div>
+            <div className="glass rounded-full px-6 py-3">
+              <span className="font-semibold">{seconds}</span> seconds
+            </div>
           </div>
+          <p className="mt-4 text-center text-sm uppercase tracking-[0.3em] text-rose-500">
+            of you being the best gurlfriend in the whole wide world
+          </p>
         </div>
 
         <div className="pointer-events-none absolute inset-0">
@@ -283,70 +277,17 @@ export default function Anniversary() {
       </section>
 
       <section className="mx-auto max-w-5xl px-6 py-16 sm:px-10">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
-          <motion.div variants={shimmerVariants} initial="hidden" whileInView="visible">
-            <div className="flex items-center gap-3 text-rose-500">
-              <Heart className="h-5 w-5" />
-              <h2 className="font-display text-3xl">Love Letter</h2>
-            </div>
-            <div className="mt-6 rounded-[28px] bg-paper p-8 shadow-glass">
-              <p className="typewriter font-script text-xl leading-relaxed text-slate-700">
-                {typedLetter}
-              </p>
-              <div className="mt-6 flex gap-3">
-                <button
-                  className={`rounded-full px-4 py-2 text-sm ${
-                    letterMode === "short" ? "bg-rose-500 text-white" : "bg-white/70"
-                  }`}
-                  onClick={() => setLetterMode("short")}
-                >
-                  Short
-                </button>
-                <button
-                  className={`rounded-full px-4 py-2 text-sm ${
-                    letterMode === "long" ? "bg-rose-500 text-white" : "bg-white/70"
-                  }`}
-                  onClick={() => setLetterMode("long")}
-                >
-                  Long
-                </button>
-              </div>
-            </div>
-          </motion.div>
-          <motion.div
-            variants={shimmerVariants}
-            initial="hidden"
-            whileInView="visible"
-            className="glass rounded-[32px] p-8"
-          >
-            <div className="flex items-center gap-3 text-rose-500">
-              <Heart className="h-5 w-5" />
-              <h2 className="font-display text-2xl">Tiny Rituals</h2>
-            </div>
-            <p className="mt-4 text-slate-600">
-              Tap the heart to unlock a secret whisper.
+        <motion.div variants={shimmerVariants} initial="hidden" whileInView="visible">
+          <div className="flex items-center gap-3 text-rose-500">
+            <Heart className="h-5 w-5" />
+            <h2 className="font-display text-3xl">Love Letter</h2>
+          </div>
+          <div className="mt-6 rounded-[28px] bg-paper p-8 shadow-glass">
+            <p className="typewriter font-script text-xl leading-relaxed text-slate-700">
+              {typedLetter}
             </p>
-            <button
-              className="mt-6 flex items-center gap-2 rounded-full bg-rose-500 px-4 py-2 text-white"
-              onDoubleClick={() => setSecretOpen((prev) => !prev)}
-              onClick={() => setClickCount((prev) => prev + 1)}
-            >
-              <Heart className="h-4 w-4" /> Double click me
-            </button>
-            <AnimatePresence>
-              {secretOpen && (
-                <motion.div
-                  className="mt-4 rounded-2xl bg-white/70 p-4 text-sm"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                >
-                  You are my favorite forever. 💖
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16 sm:px-10">
@@ -356,55 +297,37 @@ export default function Anniversary() {
             <h2 className="font-display text-3xl">Memory Gallery</h2>
           </div>
           <p className="mt-3 text-slate-600">
-            Drag the polaroids. Long press to hear a hidden note.
+            Our moments, on repeat.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {config.photos.map((photo, index) => (
+            {config.videos.map((video, index) => (
               <motion.div
-                key={`photo-${index}`}
+                key={`video-${index}`}
                 className="relative rounded-3xl bg-white/80 p-4 shadow-glass"
-                drag
-                whileHover={{ rotate: -2, y: -8 }}
-                onPointerDown={() => {
-                  const timer = setTimeout(() => setVoiceNote(true), 600);
-                  const clear = () => clearTimeout(timer);
-                  window.addEventListener("pointerup", clear, { once: true });
-                  window.addEventListener("pointercancel", clear, { once: true });
-                }}
+                whileHover={{ y: -6 }}
               >
                 <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-br from-rose-100 via-white to-lavender">
-                  {photo.src ? (
-                    <img
-                      src={photo.src}
-                      alt={photo.caption || "memory"}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
+                  {video.src ? (
+                    <video
+                      src={video.src}
+                      className="h-full w-full bg-black object-contain"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center text-sm text-slate-400">
-                      Add a photo
+                      Add a video
                     </div>
                   )}
                 </div>
                 <p className="mt-3 text-center text-sm text-slate-600">
-                  {photo.caption || "A soft memory"}
+                  {video.caption || "A soft memory"}
                 </p>
               </motion.div>
             ))}
           </div>
-          <AnimatePresence>
-            {voiceNote && (
-              <motion.div
-                className="mt-6 rounded-2xl bg-white/80 p-4 text-sm"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                onClick={() => setVoiceNote(false)}
-              >
-                Voice note unlocked. Close this card to continue the journey.
-              </motion.div>
-            )}
-          </AnimatePresence>
         </motion.div>
       </section>
 
@@ -461,7 +384,7 @@ export default function Anniversary() {
         </div>
       </section>
 
-      <section ref={surpriseRef} className="mx-auto max-w-5xl px-6 py-16 sm:px-10">
+      <section ref={surpriseRef} className="hidden">
         <div className="flex items-center gap-3 text-rose-500">
           <Wand2 className="h-5 w-5" />
           <h2 className="font-display text-3xl">Surprise</h2>
@@ -511,7 +434,7 @@ export default function Anniversary() {
       </section>
 
       <footer className="px-6 py-10 text-center text-sm text-slate-500 sm:px-10">
-        Crafted By Navaneeth. ❤
+        Forever yours, Achi.
       </footer>
     </div>
   );

@@ -5,12 +5,12 @@ export default function useTypewriter(text, speed = 30, enabled = true) {
 
   useEffect(() => {
     if (!enabled) {
-      setDisplayed(text);
-      return;
+      const timeout = setTimeout(() => setDisplayed(text), 0);
+      return () => clearTimeout(timeout);
     }
 
     let index = 0;
-    setDisplayed("");
+    const reset = setTimeout(() => setDisplayed(""), 0);
 
     const interval = setInterval(() => {
       index += 1;
@@ -18,7 +18,10 @@ export default function useTypewriter(text, speed = 30, enabled = true) {
       if (index >= text.length) clearInterval(interval);
     }, speed);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(reset);
+      clearInterval(interval);
+    };
   }, [text, speed, enabled]);
 
   return displayed;

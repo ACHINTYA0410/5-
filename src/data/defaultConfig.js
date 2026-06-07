@@ -1,92 +1,78 @@
-﻿export const defaultConfig = {
-  creatorName: "Romeo",
-  partnerName: "Juliet",
-  anniversaryDate: "2020-02-14",
+export const defaultConfig = {
+  creatorName: "Achi",
+  partnerName: "Vrinda",
+  anniversaryDate: "2026-02-07T19:02:00",
   shortLetter:
-    "To my favorite human, thank you for turning ordinary days into glow moments.",
+    "To my favorite little girl who's so good at everything (especially colouring), making me laugh, consoling, fighting, fixing, and being together by reassuring me all the time. Thank you for turning ordinary days into special ones. I LOVE YOU SO MUCH!!",
   longLetter:
-    "My love,\n\nEvery chapter with you feels like a gentle sunrise. I love the way you notice tiny details, the way you make silence feel safe, and the way your laugh spills into my day. This gift is a small memory box for us — a reminder that our story is still unfolding, softly and beautifully.\n\nForever yours.",
+    "To my favorite little girl who's so good at everything (especially colouring), making me laugh, consoling, fighting, fixing, and being together by reassuring me all the time.\n\nThank you for turning ordinary days into special ones.\n\nI LOVE YOU SO MUCH!!\n\nEvery moment with you feels like a gentle sunrise. I love the way you notice tiny details, the way you make silence feel safe, and the way your laugh spills into my day. This gift is a small thing I tried to do.\n\nForever yours.\n(and only yours, so stop being jealous)\n\nYours,\nAchi💓",
   letterMode: "long",
   timeline: [
     {
-      title: "First Meet",
-      date: "2019-08-14",
-      emoji: "💫",
-      description: "The day the universe decided we should orbit each other."
-    },
-    {
       title: "First Talk",
-      date: "2019-08-16",
+      date: "2025-12-28",
       emoji: "💬",
       description: "We talked for hours, and time forgot to move."
     },
     {
+      title: "First Call",
+      date: "2026-01-10",
+      emoji: "☎️",
+      description: "The first call that made everything feel a little more real."
+    },
+    {
+      title: "First Meet",
+      date: "2026-01-14",
+      emoji: "✨",
+      description:
+        "Still my favourite date cuz thats when i met the love of my whole wide life."
+    },
+    {
       title: "First Photo",
-      date: "2019-09-03",
+      date: "2026-01-14",
       emoji: "📸",
-      description: "That snapshot still feels like a warm hug."
-    },
-    {
-      title: "First Trip",
-      date: "2020-01-12",
-      emoji: "🌍",
-      description: "A tiny adventure that felt like a forever memory."
-    },
-    {
-      title: "First Fight",
-      date: "2020-04-10",
-      emoji: "😅",
-      description: "We learned how to choose each other again."
-    },
-    {
-      title: "Today",
-      date: "2026-02-09",
-      emoji: "❤️",
-      description: "Still choosing you, every single day."
-    },
-    {
-      title: "Forever",
-      date: "2030-02-14",
-      emoji: "♾️",
-      description: "A promise that keeps blooming."
+      description: "Photobooth on the first date is crazy."
     }
   ],
-  photos: [
+  videos: [
     {
-      src: "",
-      caption: "A soft moment"
+      src: "/videos/video1.mp4",
+      caption: "first recorded kiss"
     },
     {
-      src: "",
-      caption: "Our favorite memory"
+      src: "/videos/video2.mp4",
+      caption: "idk why i find this our cutest video"
     },
     {
-      src: "",
-      caption: "Somewhere we laughed"
+      src: "/videos/video3.mp4",
+      caption: "hottest(peeryud)"
     }
   ],
   promises: [
-    "I will always be your calm.",
-    "I will make ordinary days feel special.",
-    "I will cheer for your dreams as if they were mine.",
-    "I will keep learning how to love you better.",
-    "I will keep choosing you, even on quiet days."
+    "i fw you heavy",
+    "i like you so much",
+    "i love you so much",
+    "thankyou for being the best girlfriend in the world",
+    "happy 4 months jaana"
   ],
   futureCards: [
     {
       title: "Dream Home",
       icon: "🏡",
-      description: "A cozy place filled with morning coffee and late-night talks."
+      description:
+        "A cozy place filled with morning coffee and late-night talks in our Swiss house with fluffy cows."
     },
     {
       title: "Travel",
       icon: "✈️",
-      description: "Collecting sunsets, city lights, and handwritten postcards."
+      description:
+        "Seeing Paris, Venice and Maldives (and many more places) with you, and laughing every second at your dumbass jokes."
     },
     {
       title: "Life Goals",
       icon: "🌱",
-      description: "Growing together, softly and steadily."
+      description:
+        "Growing together no matter if we are fighting every day, cuz this love is only increasing."
     }
   ],
   theme: {
@@ -102,7 +88,7 @@
     password: ""
   },
   music: {
-    source: "",
+    source: "/music/song.mp3",
     volume: 0.6
   }
 };
