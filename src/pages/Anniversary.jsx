@@ -184,7 +184,7 @@ export default function Anniversary() {
               {config.creatorName} & {config.partnerName}
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
-              A living memory crafted from the moments that made us.
+              HAPPY 4 MONTHS JAANA I LOVE YOU SO MUCH!
             </p>
           </motion.div>
 
