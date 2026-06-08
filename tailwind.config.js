@@ -22,21 +22,21 @@ export default {
         script: ["Dancing Script", "cursive"]
       },
       colors: {
-        rosewater: "#f8e8ed",
-        blush: "#f5d0da",
-        lavender: "#e9e2ff",
-        aurora: "#cfe8ff",
+        rosewater: "#fce4ec",
+        blush: "#f48fb1",
+        lavender: "#ffd6e7",
+        aurora: "#ffb3c6",
         peach: "#ffe5d4",
         midnight: "#0b1020",
         stardust: "#1b1f3b",
-        pearl: "#f7f5ff"
+        pearl: "#fff0f5"
       },
       boxShadow: {
-        glow: "0 0 40px rgba(255, 214, 232, 0.35)",
-        glass: "0 20px 60px rgba(24, 28, 48, 0.18)"
+        glow: "0 0 40px rgba(244, 63, 94, 0.4)",
+        glass: "0 20px 60px rgba(180, 40, 80, 0.15)"
       },
       backgroundImage: {
-        "aurora-soft": "radial-gradient(1200px circle at 10% 10%, rgba(255,229,212,0.7), transparent 55%), radial-gradient(900px circle at 90% 20%, rgba(233,226,255,0.7), transparent 60%), radial-gradient(800px circle at 50% 80%, rgba(207,232,255,0.6), transparent 55%)",
+        "aurora-soft": "radial-gradient(1200px circle at 10% 10%, rgba(255,182,193,0.75), transparent 55%), radial-gradient(900px circle at 90% 20%, rgba(252,228,236,0.8), transparent 60%), radial-gradient(800px circle at 50% 80%, rgba(255,214,232,0.65), transparent 55%)",
         "moon-haze": "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.8), rgba(255,255,255,0) 45%), linear-gradient(120deg, rgba(11,16,32,0.95), rgba(27,31,59,0.85))",
         "paper": "linear-gradient(120deg, rgba(255,255,255,0.92), rgba(255,255,255,0.8))"
       },

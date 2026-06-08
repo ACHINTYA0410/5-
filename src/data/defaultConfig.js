@@ -49,10 +49,10 @@ export const defaultConfig = {
     }
   ],
   promises: [
-    "i fw you heavy",
-    "i like you so much",
-    "i love you so much",
-    "thankyou for being the best girlfriend in the world",
+    "I'll always i fw you heavy",
+    "I'll always i like you so much",
+    "I'll always i love you so much",
+    "I'll try to be the best guy for you thankyou for being the best girlfriend in the world",
     "happy 4 months jaana"
   ],
   futureCards: [
