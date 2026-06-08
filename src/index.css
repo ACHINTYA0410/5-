@@ -103,6 +103,7 @@ body {
   position: fixed;
   top: -6vh;
   pointer-events: none;
+  will-change: transform;
   animation: confetti-rain var(--cf-dur, 6s) linear var(--cf-dly, 0s) infinite;
 }
 
@@ -129,10 +130,10 @@ body {
 }
 
 /* ── Background blobs ── */
-.blob-a { animation: blob-a 14s ease-in-out infinite; }
-.blob-b { animation: blob-b 18s ease-in-out infinite; }
-.blob-c { animation: blob-c 22s ease-in-out infinite; }
-.blob-d { animation: blob-d 16s ease-in-out infinite; }
+.blob-a { animation: blob-a 14s ease-in-out infinite; will-change: transform; }
+.blob-b { animation: blob-b 18s ease-in-out infinite; will-change: transform; }
+.blob-c { animation: blob-c 22s ease-in-out infinite; will-change: transform; }
+.blob-d { animation: blob-d 16s ease-in-out infinite; will-change: transform; }
 
 @keyframes blob-a {
   0%,100% { transform: translate(0,0)   scale(1); }
@@ -208,8 +209,14 @@ body {
   inset: 0;
   background: linear-gradient(120deg, transparent 30%, rgba(255,182,210,0.35) 50%, transparent 70%);
   background-size: 200% 200%;
-  animation: shimmer-sweep 3s ease infinite;
+  background-position: -100% 0;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.3s;
+}
+.glass-shimmer:hover::before {
+  opacity: 1;
+  animation: shimmer-sweep 0.7s ease forwards;
 }
 @keyframes shimmer-sweep {
   0%   { background-position: -100% 0; }

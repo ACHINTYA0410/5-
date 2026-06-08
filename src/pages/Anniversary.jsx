@@ -60,25 +60,12 @@ const itemSpinBounce = {
 };
 
 // ── Pre-computed particle data ───────────────────────────────────────────────
-const HEARTS = ["❤️","💕","💖","💗","💓","🌸","✨","💘","🌺","💝"];
-
-const floatingHearts = Array.from({ length: 26 }).map((_, i) => ({
-  id: i,
-  emoji: HEARTS[i % HEARTS.length],
-  left: `${(i * 11 + 3) % 96}%`,
-  dur: `${5 + (i % 5)}s`,
-  dly: `${((i * 1.1) % 8).toFixed(1)}s`,
-  size: `${16 + (i % 5) * 10}px`,
-  r0: `${-12 + (i % 5) * 6}deg`,
-  r1: `${20 + (i % 7) * 10}deg`,
-}));
-
 const CONFETTI_COLORS = ["#f43f5e","#ec4899","#fb7185","#f9a8d4","#fda4af","#be185d","#ff6b9d","#fce7f3"];
-const confettiPieces = Array.from({ length: 38 }).map((_, i) => ({
+const confettiPieces = Array.from({ length: 14 }).map((_, i) => ({
   id: i,
   left: `${(i * 17 + 1) % 99}%`,
   color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-  dur: `${4 + (i % 6)}s`,
+  dur: `${6 + (i % 5)}s`,
   dly: `${((i * 0.85) % 7).toFixed(1)}s`,
   w: `${5 + (i % 4) * 3}px`,
   h: `${7 + (i % 5) * 4}px`,
@@ -198,33 +185,11 @@ export default function Anniversary() {
       <div className={`fixed inset-0 -z-20 bg-gradient-to-br ${paletteClass}`} />
       <div className="fixed inset-0 -z-20 bg-aurora-soft opacity-90" />
 
-      {/* ── Spinning conic-gradient ring ── */}
+      {/* ── Drifting colour blobs (GPU-composited, no paint cost) ── */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <motion.div className="absolute inset-0" style={{ y: bgRingY }}>
-          <div
-            className="conic-spin absolute rounded-full"
-            style={{
-              top: "50%",
-              left: "50%",
-              width: "200vmax",
-              height: "200vmax",
-              marginLeft: "-100vmax",
-              marginTop: "-100vmax",
-              opacity: 0.55,
-              background:
-                "conic-gradient(from 0deg, rgba(244,63,94,0.22), rgba(236,72,153,0.16), rgba(251,113,133,0.1), rgba(255,182,193,0.18), rgba(252,228,236,0.12), rgba(255,105,180,0.2), rgba(244,63,94,0.22))",
-            }}
-          />
-        </motion.div>
-      </div>
-
-      {/* ── Drifting colour blobs ── */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="blob-a absolute -top-40 -left-40 h-[620px] w-[620px] rounded-full bg-pink-400/30 blur-[100px]" />
-        <div className="blob-b absolute -top-20 right-[-160px] h-[680px] w-[680px] rounded-full bg-rose-500/22 blur-[120px]" />
-        <div className="blob-c absolute bottom-[-130px] left-[18%] h-[540px] w-[540px] rounded-full bg-pink-300/38 blur-[90px]" />
-        <div className="blob-d absolute top-[38%] right-[8%] h-[400px] w-[400px] rounded-full bg-fuchsia-400/28 blur-[80px]" />
-        <div className="blob-a absolute top-[68%] left-[-70px] h-[340px] w-[340px] rounded-full bg-rose-400/26 blur-[70px]" />
+        <div className="blob-a absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-pink-400/25 blur-[90px]" />
+        <div className="blob-b absolute top-0 right-[-120px] h-[550px] w-[550px] rounded-full bg-rose-400/18 blur-[110px]" />
+        <div className="blob-c absolute bottom-[-100px] left-[20%] h-[450px] w-[450px] rounded-full bg-pink-300/30 blur-[80px]" />
       </div>
 
       {/* ── Confetti rain ── */}
@@ -336,23 +301,15 @@ export default function Anniversary() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: "spring", damping: 10, stiffness: 75, delay: 0.15 }}
           >
-            <motion.p
-              className="text-sm uppercase tracking-[0.4em] text-rose-500"
-              animate={{ letterSpacing: ["0.4em", "0.65em", "0.4em"] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            >
+            <p className="text-sm uppercase tracking-[0.4em] text-rose-500">
               vrindaloverboy presents
-            </motion.p>
+            </p>
             <h1 className="mt-4 font-display text-4xl sm:text-6xl gradient-text-animate">
               {config.creatorName} & {config.partnerName}
             </h1>
-            <motion.p
-              className="mx-auto mt-4 max-w-2xl text-xl font-bold gradient-text-animate"
-              animate={{ scale: [1, 1.06, 1] }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            >
+            <p className="mx-auto mt-4 max-w-2xl text-xl font-bold gradient-text-animate">
               HAPPY 4 MONTHS JAANA I LOVE YOU SO MUCH! 💕
-            </motion.p>
+            </p>
           </motion.div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -370,13 +327,7 @@ export default function Anniversary() {
                 transition={{ type: "spring", damping: 9, stiffness: 90, delay: 0.4 + i * 0.12 }}
                 whileHover={{ scale: 1.14, rotate: i % 2 === 0 ? 4 : -4, y: -8 }}
               >
-                <motion.div
-                  className="gradient-text-animate text-3xl font-bold"
-                  animate={label === "seconds" ? { scale: [1, 1.1, 1] } : {}}
-                  transition={{ duration: 1, repeat: Infinity }}
-                >
-                  {val}
-                </motion.div>
+                <div className="gradient-text-animate text-3xl font-bold">{val}</div>
                 <div className="text-xs uppercase tracking-widest text-rose-500 mt-1">{label}</div>
               </motion.div>
             ))}
@@ -386,25 +337,6 @@ export default function Anniversary() {
           </p>
         </div>
 
-        {/* Floating header emojis */}
-        <div className="pointer-events-none absolute inset-0">
-          {[...Array(14)].map((_, i) => (
-            <motion.span
-              key={`petal-${i}`}
-              className="absolute select-none"
-              style={{ left: `${(i * 7) % 100}%`, top: `${(i * 11) % 100}%`, fontSize: `${18 + (i % 4) * 6}px` }}
-              animate={{
-                y: [0, -24, 0],
-                rotate: [0, i % 2 === 0 ? 22 : -22, 0],
-                scale: [1, 1.25, 1],
-                opacity: [0.45, 1, 0.45],
-              }}
-              transition={{ duration: 3 + (i % 4), repeat: Infinity, ease: "easeInOut", delay: i * 0.28 }}
-            >
-              {["💕","✨","🌸","💖"][i % 4]}
-            </motion.span>
-          ))}
-        </div>
       </motion.header>
 
       <WaveDivider fill="rgba(255,218,230,0.65)" />
@@ -431,12 +363,7 @@ export default function Anniversary() {
                 whileHover={{ y: -12, scale: 1.05, rotate: index % 2 === 0 ? 2.5 : -2.5 }}
               >
                 <div className="flex items-center gap-3 text-2xl">
-                  <motion.span
-                    animate={{ rotate: [0, 18, -18, 0], scale: [1, 1.25, 1] }}
-                    transition={{ duration: 3, repeat: Infinity, delay: index * 0.5 }}
-                  >
-                    {item.emoji}
-                  </motion.span>
+                  <span>{item.emoji}</span>
                   <div>
                     <h3 className="font-display text-2xl">{item.title}</h3>
                     <p className="text-xs uppercase tracking-[0.3em] text-rose-400">{item.date}</p>
@@ -638,13 +565,7 @@ export default function Anniversary() {
               className="glass-shimmer rounded-3xl p-6"
               whileHover={{ y: -14, scale: 1.07, rotate: index % 2 === 0 ? 3.5 : -3.5 }}
             >
-              <motion.div
-                className="text-4xl"
-                animate={{ rotate: [0, 12, -12, 0], scale: [1, 1.18, 1] }}
-                transition={{ duration: 3.5, repeat: Infinity, delay: index * 0.6 }}
-              >
-                {card.icon}
-              </motion.div>
+              <div className="text-4xl">{card.icon}</div>
               <h3 className="mt-3 font-display text-2xl">{card.title}</h3>
               <p className="mt-2 text-slate-600">{card.description}</p>
             </motion.div>
