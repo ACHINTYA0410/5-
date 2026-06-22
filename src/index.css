@@ -129,31 +129,7 @@ body {
   100% { transform: translateY(-110vh) rotate(var(--r1, 25deg)) scale(0.65); opacity: 0; }
 }
 
-/* ── Background blobs ── */
-.blob-a { animation: blob-a 14s ease-in-out infinite; will-change: transform; }
-.blob-b { animation: blob-b 18s ease-in-out infinite; will-change: transform; }
-.blob-c { animation: blob-c 22s ease-in-out infinite; will-change: transform; }
-.blob-d { animation: blob-d 16s ease-in-out infinite; will-change: transform; }
-
-@keyframes blob-a {
-  0%,100% { transform: translate(0,0)   scale(1); }
-  30%     { transform: translate(6%,-9%) scale(1.1); }
-  65%     { transform: translate(-5%,7%) scale(0.95); }
-}
-@keyframes blob-b {
-  0%,100% { transform: translate(0,0)    scale(1); }
-  35%     { transform: translate(-7%,6%)  scale(1.12); }
-  70%     { transform: translate(9%,-5%)  scale(0.93); }
-}
-@keyframes blob-c {
-  0%,100% { transform: translate(0,0)   scale(1); }
-  40%     { transform: translate(5%,10%) scale(1.07); }
-  80%     { transform: translate(-6%,-4%) scale(1.03); }
-}
-@keyframes blob-d {
-  0%,100% { transform: translate(0,0)    scale(1); }
-  50%     { transform: translate(-4%,-8%) scale(1.09); }
-}
+/* ── Background blobs — static, no animation ── */
 
 /* ── Sparkle twinkle ── */
 .sparkle {

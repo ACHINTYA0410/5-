@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 // eslint-disable-next-line no-unused-vars
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Heart, Music, Volume2, VolumeX, Sparkles, Star, Gift, Lock, Wand2
 } from "lucide-react";
@@ -61,7 +61,7 @@ const itemSpinBounce = {
 
 // ── Pre-computed particle data ───────────────────────────────────────────────
 const CONFETTI_COLORS = ["#f43f5e","#ec4899","#fb7185","#f9a8d4","#fda4af","#be185d","#ff6b9d","#fce7f3"];
-const confettiPieces = Array.from({ length: 14 }).map((_, i) => ({
+const confettiPieces = Array.from({ length: 6 }).map((_, i) => ({
   id: i,
   left: `${(i * 17 + 1) % 99}%`,
   color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
@@ -116,12 +116,6 @@ export default function Anniversary() {
     return hour >= 0 && hour <= 4;
   }, []);
 
-  // Parallax scroll transforms
-  const { scrollY } = useScroll();
-  const headerY = useTransform(scrollY, [0, 500], [0, -100]);
-  const headerOpacity = useTransform(scrollY, [0, 400], [1, 0.25]);
-  const headerScale = useTransform(scrollY, [0, 400], [1, 0.9]);
-  const bgRingY = useTransform(scrollY, [0, 3000], [0, -400]);
 
   const promises = config.promises.length ? config.promises : defaultConfig.promises;
   const promiseStars = useMemo(() => promises.map((promise, index) => ({
@@ -289,10 +283,9 @@ export default function Anniversary() {
         )}
       </AnimatePresence>
 
-      {/* ── Header (parallax) ── */}
+      {/* ── Header ── */}
       <motion.header
         className="relative overflow-hidden px-6 py-24 sm:px-10"
-        style={{ y: headerY, opacity: headerOpacity, scale: headerScale }}
       >
         <div className="mx-auto max-w-5xl">
           <motion.div
@@ -490,24 +483,41 @@ export default function Anniversary() {
               <button
                 key={star.id}
                 className="absolute text-rose-200 transition hover:scale-110"
-                style={{ left: star.left, top: star.top }}
-                onClick={() => setActivePromise(star.promise)}
+                style={{
+                  left: star.left,
+                  top: star.top,
+                  padding: "12px",
+                  margin: "-12px",
+                  touchAction: "manipulation",
+                  WebkitTapHighlightColor: "transparent",
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                }}
+                onClick={() => setActivePromise(activePromise === star.promise ? null : star.promise)}
               >
                 <Star
                   className="animate-twinkle drop-shadow-[0_0_12px_rgba(255,224,244,0.6)]"
-                  style={{ width: star.size, height: star.size, animationDelay: star.delay }}
+                  style={{ width: star.size, height: star.size, animationDelay: star.delay, display: "block" }}
                   fill="currentColor" stroke="white" strokeWidth="1"
                 />
               </button>
             ))}
-            {activePromise && (
-              <motion.div
-                className="absolute bottom-6 left-6 rounded-2xl bg-white/10 px-4 py-3 text-sm"
-                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              >
-                {activePromise}
-              </motion.div>
-            )}
+            <AnimatePresence>
+              {activePromise && (
+                <motion.div
+                  className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/20 backdrop-blur-sm px-4 py-3 text-sm font-semibold text-white"
+                  style={{ boxShadow: "0 4px 20px rgba(0,0,0,0.3)" }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  onClick={() => setActivePromise(null)}
+                >
+                  {activePromise}
+                  <span className="ml-2 opacity-60 text-xs">(tap to close)</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </motion.div>
       </section>
