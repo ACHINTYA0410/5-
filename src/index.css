@@ -35,17 +35,15 @@ body {
 }
 
 .glass {
-  background: rgba(255, 228, 240, 0.55);
+  background: rgba(255, 228, 240, 0.85);
   border: 1px solid rgba(255, 182, 210, 0.5);
   box-shadow: 0 20px 60px rgba(180, 40, 80, 0.14);
-  backdrop-filter: blur(24px);
 }
 
 .glass-dark {
-  background: rgba(12, 16, 32, 0.45);
+  background: rgba(12, 16, 32, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 20px 60px rgba(8, 10, 20, 0.45);
-  backdrop-filter: blur(20px);
 }
 
 .text-glow {
@@ -172,10 +170,9 @@ body {
 
 /* ── Glass shimmer border ── */
 .glass-shimmer {
-  background: rgba(255, 228, 240, 0.55);
+  background: rgba(255, 228, 240, 0.88);
   border: 1px solid rgba(255, 182, 210, 0.5);
   box-shadow: 0 20px 60px rgba(180, 40, 80, 0.14);
-  backdrop-filter: blur(24px);
   position: relative;
   overflow: hidden;
 }

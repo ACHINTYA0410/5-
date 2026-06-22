@@ -8,55 +8,56 @@ import { defaultConfig } from "../data/defaultConfig";
 import useTypewriter from "../hooks/useTypewriter";
 import useAudio from "../hooks/useAudio";
 
-// ── Wild scroll-triggered variants ──────────────────────────────────────────
+// ── Scroll-triggered variants ────────────────────────────────────────────────
+const ease = { duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] };
 const spinBurstIn = {
-  hidden: { opacity: 0, scale: 0, rotate: -360 },
-  visible: { opacity: 1, scale: 1, rotate: 0, transition: { type: "spring", damping: 9, stiffness: 70 } }
+  hidden: { opacity: 0, scale: 0.6 },
+  visible: { opacity: 1, scale: 1, transition: ease }
 };
 const crashDownIn = {
-  hidden: { opacity: 0, y: -220, scale: 1.6, rotate: -12 },
-  visible: { opacity: 1, y: 0, scale: 1, rotate: 0, transition: { type: "spring", damping: 10, stiffness: 110 } }
+  hidden: { opacity: 0, y: -40 },
+  visible: { opacity: 1, y: 0, transition: ease }
 };
 const rocketUpIn = {
-  hidden: { opacity: 0, y: 320, rotate: 22 },
-  visible: { opacity: 1, y: 0, rotate: 0, transition: { type: "spring", damping: 8, stiffness: 85 } }
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: ease }
 };
 const warpIn = {
-  hidden: { opacity: 0, scale: 2.8, filter: "blur(28px)" },
-  visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 0.95, ease: [0.16, 1, 0.3, 1] } }
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: ease }
 };
 const bounceIn = {
-  hidden: { opacity: 0, scale: 0.05 },
-  visible: { opacity: 1, scale: 1, transition: { type: "spring", damping: 6, stiffness: 75 } }
+  hidden: { opacity: 0, scale: 0.85 },
+  visible: { opacity: 1, scale: 1, transition: ease }
 };
 const slamLeft = {
-  hidden: { opacity: 0, x: -320, rotate: -16 },
-  visible: { opacity: 1, x: 0, rotate: 0, transition: { type: "spring", damping: 10, stiffness: 95 } }
+  hidden: { opacity: 0, x: -40 },
+  visible: { opacity: 1, x: 0, transition: ease }
 };
 const slamRight = {
-  hidden: { opacity: 0, x: 320, rotate: 16 },
-  visible: { opacity: 1, x: 0, rotate: 0, transition: { type: "spring", damping: 10, stiffness: 95 } }
+  hidden: { opacity: 0, x: 40 },
+  visible: { opacity: 1, x: 0, transition: ease }
 };
 
 const staggerWild = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.14, delayChildren: 0.05 } }
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } }
 };
 const itemSlamLeft = {
-  hidden: { opacity: 0, x: -220, rotate: -14, scale: 0.75 },
-  visible: { opacity: 1, x: 0, rotate: 0, scale: 1, transition: { type: "spring", damping: 10, stiffness: 100 } }
+  hidden: { opacity: 0, x: -30 },
+  visible: { opacity: 1, x: 0, transition: ease }
 };
 const itemSlamRight = {
-  hidden: { opacity: 0, x: 220, rotate: 14, scale: 0.75 },
-  visible: { opacity: 1, x: 0, rotate: 0, scale: 1, transition: { type: "spring", damping: 10, stiffness: 100 } }
+  hidden: { opacity: 0, x: 30 },
+  visible: { opacity: 1, x: 0, transition: ease }
 };
 const itemDropBounce = {
-  hidden: { opacity: 0, y: -180, scale: 0.65, rotate: 10 },
-  visible: { opacity: 1, y: 0, scale: 1, rotate: 0, transition: { type: "spring", damping: 8, stiffness: 90 } }
+  hidden: { opacity: 0, y: -20 },
+  visible: { opacity: 1, y: 0, transition: ease }
 };
 const itemSpinBounce = {
-  hidden: { opacity: 0, scale: 0.1, rotate: -200 },
-  visible: { opacity: 1, scale: 1, rotate: 0, transition: { type: "spring", damping: 7, stiffness: 75 } }
+  hidden: { opacity: 0, scale: 0.85 },
+  visible: { opacity: 1, scale: 1, transition: ease }
 };
 
 // ── Pre-computed particle data ───────────────────────────────────────────────
@@ -179,12 +180,6 @@ export default function Anniversary() {
       <div className={`fixed inset-0 -z-20 bg-gradient-to-br ${paletteClass}`} />
       <div className="fixed inset-0 -z-20 bg-aurora-soft opacity-90" />
 
-      {/* ── Drifting colour blobs (GPU-composited, no paint cost) ── */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="blob-a absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-pink-400/25 blur-[90px]" />
-        <div className="blob-b absolute top-0 right-[-120px] h-[550px] w-[550px] rounded-full bg-rose-400/18 blur-[110px]" />
-        <div className="blob-c absolute bottom-[-100px] left-[20%] h-[450px] w-[450px] rounded-full bg-pink-300/30 blur-[80px]" />
-      </div>
 
       {/* ── Confetti rain ── */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" style={{ zIndex: 1 }}>
@@ -244,7 +239,7 @@ export default function Anniversary() {
       <AnimatePresence>
         {!started && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-white/80 backdrop-blur-2xl"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-white/90"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -353,7 +348,6 @@ export default function Anniversary() {
                 key={`${item.title}-${index}`}
                 variants={index % 2 === 0 ? itemSlamLeft : itemSlamRight}
                 className="glass-shimmer rounded-3xl p-6 hover:shadow-glow"
-                whileHover={{ y: -12, scale: 1.05, rotate: index % 2 === 0 ? 2.5 : -2.5 }}
               >
                 <div className="flex items-center gap-3 text-2xl">
                   <span>{item.emoji}</span>
@@ -432,7 +426,6 @@ export default function Anniversary() {
               key={`video-${index}`}
               variants={itemDropBounce}
               className="relative rounded-3xl bg-white/80 p-4 shadow-glass overflow-hidden"
-              whileHover={{ y: -10, scale: 1.05, rotate: index % 2 === 0 ? 2 : -2 }}
             >
               <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-br from-rose-100 via-white to-pink-100">
                 {video.src ? (
@@ -456,10 +449,10 @@ export default function Anniversary() {
       {/* ── Night Sky Promise ── */}
       <section className="relative overflow-hidden bg-moon-haze px-6 py-20 text-white sm:px-10">
         <motion.div
-          variants={warpIn}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.1 }}
           className="mx-auto max-w-6xl"
         >
           <div className="flex items-center gap-3 text-rose-200">
@@ -506,7 +499,7 @@ export default function Anniversary() {
             <AnimatePresence>
               {activePromise && (
                 <motion.div
-                  className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/20 backdrop-blur-sm px-4 py-3 text-sm font-semibold text-white"
+                  className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/20 px-4 py-3 text-sm font-semibold text-white"
                   style={{ boxShadow: "0 4px 20px rgba(0,0,0,0.3)" }}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -573,7 +566,6 @@ export default function Anniversary() {
               key={`${card.title}-${index}`}
               variants={itemSpinBounce}
               className="glass-shimmer rounded-3xl p-6"
-              whileHover={{ y: -14, scale: 1.07, rotate: index % 2 === 0 ? 3.5 : -3.5 }}
             >
               <div className="text-4xl">{card.icon}</div>
               <h3 className="mt-3 font-display text-2xl">{card.title}</h3>
